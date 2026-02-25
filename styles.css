@@ -1,0 +1,787 @@
+:root {
+    --primary-color: #0F0C29;
+    /* Deep purple/blue base */
+    --secondary-color: #ffffff;
+    --accent-color: #FF007A;
+    /* Vibrant Pink/Magenta */
+    --accent-secondary: #00D4FF;
+    /* Cyan */
+    --text-muted: #aaa;
+    --bg-dark: #0F0C29;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --font-heading: 'Montserrat', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --transition: all 0.3s ease;
+    --gradient-hero: linear-gradient(135deg, #302b63 0%, #24243e 100%);
+    --gradient-accent: linear-gradient(45deg, #FF007A, #00D4FF);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.highlight {
+    color: transparent;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 5%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(15, 12, 41, 0.85);
+    /* Glassmorphism */
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo img {
+    height: 40px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background: var(--gradient-accent);
+    transition: width 0.3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.burger {
+    display: none;
+    cursor: pointer;
+}
+
+.burger div {
+    width: 25px;
+    height: 3px;
+    background-color: var(--secondary-color);
+    margin: 5px;
+    transition: var(--transition);
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    /* Use a real photo placeholder with colorful overlay */
+    background:
+        linear-gradient(rgba(15, 12, 41, 0.7), rgba(36, 36, 62, 0.8)),
+        url('https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Parallax effect */
+}
+
+.hero-overlay {
+    /* Optional decorative gradient orb */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, rgba(255, 0, 122, 0.15), transparent 70%);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    padding: 0 20px;
+    opacity: 0;
+    animation: fadeInUp 1s forwards 0.5s;
+}
+
+/* Hero Logo */
+.hero-logo {
+    width: 180px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeInDown 1s forwards;
+    filter: drop-shadow(0 0 10px rgba(255, 0, 122, 0.5));
+}
+
+.hero h1 {
+    font-size: 4.5rem;
+    margin-bottom: 1.5rem;
+    line-height: 1;
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: #ddd;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 1rem 3rem;
+    border: none;
+    background: var(--gradient-accent);
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border-radius: 50px;
+    box-shadow: 0 10px 20px rgba(255, 0, 122, 0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(255, 0, 122, 0.5);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Sections */
+.section {
+    padding: 8rem 5%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* About Section */
+.about {
+    background: linear-gradient(to bottom, var(--bg-dark), #1A1A2E);
+    position: relative;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.about-text p {
+    margin-bottom: 1.5rem;
+    color: #ddd;
+    font-size: 1.1rem;
+}
+
+.studio-image-wrapper {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.studio-image-wrapper img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.studio-image-wrapper:hover img {
+    transform: scale(1.05);
+}
+
+/* Artists Section */
+.artists {
+    background-color: #1A1A2E;
+    position: relative;
+}
+
+/* Decorative background shapes */
+.artists::before {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 212, 255, 0.1), transparent 70%);
+}
+
+.artists h2 {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 4rem;
+}
+
+.artist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.artist-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition);
+    position: relative;
+}
+
+.artist-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(255, 0, 122, 0.2);
+    /* Colored shadow */
+    border-color: rgba(255, 0, 122, 0.3);
+}
+
+.artist-image {
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.artist-image::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.artist-info {
+    padding: 2rem;
+    text-align: center;
+}
+
+.artist-info h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.artist-info h3 a {
+    color: #fff;
+}
+
+.artist-info .genre {
+    color: var(--accent-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-text {
+    background: none;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-text:hover {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+/* Footer */
+footer {
+    background: #0b091e;
+    padding: 5rem 5% 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.social-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.social-links a {
+    color: #fff;
+    font-size: 1.1rem;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.social-links a:hover {
+    opacity: 1;
+    color: var(--accent-color);
+}
+
+.copyright {
+    text-align: center;
+    color: #666;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 2rem;
+}
+
+/* =========================================
+   Artist Profile Page (Specific)
+   ========================================= */
+.artist-page .navbar {
+    background: transparent;
+    border: none;
+}
+
+.artist-hero {
+    height: 90vh;
+    /* Taller for drama */
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 5% 6rem;
+    background: #000;
+    overflow: hidden;
+}
+
+.artist-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Use the user uploaded image as background */
+    background: url('assets/images/real_treyson.png') no-repeat top center/cover;
+    z-index: 1;
+}
+
+.artist-hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Gradient fade from bottom + colorful tint */
+    background: linear-gradient(to top, #0F0C29 10%, rgba(15, 12, 41, 0.4) 50%, rgba(255, 0, 122, 0.1));
+    z-index: 2;
+}
+
+.artist-hero-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    animation: fadeInUp 1s forwards;
+}
+
+.headline-wrapper h1 {
+    font-size: 6rem;
+    line-height: 0.85;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.tagline {
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 3px;
+    color: var(--accent-secondary);
+    text-transform: uppercase;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero-stat div {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.hero-stat span {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Profile Content grid */
+.profile-content {
+    padding: 6rem 5%;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 4rem;
+    position: relative;
+}
+
+.bio-card {
+    background: var(--card-bg);
+    padding: 3rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bio-card h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.bio-card h2::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: var(--gradient-accent);
+}
+
+.bio-body p {
+    font-size: 1.1rem;
+    color: #ddd;
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+.highlight-text {
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+/* Featured Release Card */
+.release-card {
+    background: linear-gradient(135deg, #FF007A 0%, #302b63 100%);
+    padding: 2.5rem;
+    border-radius: 20px;
+    color: #fff;
+    position: sticky;
+    top: 100px;
+    box-shadow: 0 20px 50px rgba(255, 0, 122, 0.3);
+}
+
+.release-badge {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.release-card h3 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.release-details {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+.btn-stream {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background: #fff;
+    color: #000;
+    text-align: center;
+    font-weight: 800;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.btn-stream:hover {
+    transform: scale(1.02);
+}
+
+/* Discography List */
+.discography-list {
+    margin-top: 3rem;
+}
+
+.track-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: background 0.2s;
+}
+
+.track-row:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.track-number {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-right: 1.5rem;
+}
+
+.track-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    flex-grow: 1;
+}
+
+.track-meta {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        position: absolute;
+        right: 0px;
+        height: 92vh;
+        top: 8vh;
+        background-color: var(--primary-color);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 70%;
+        transform: translateX(100%);
+        transition: transform 0.5s ease-in;
+        padding-top: 4rem;
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-active {
+        transform: translateX(0%);
+    }
+
+    .burger {
+        display: block;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .about-grid,
+    .profile-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        text-align: left;
+    }
+
+    .artist-hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2rem;
+    }
+
+    .headline-wrapper h1 {
+        font-size: 3.5rem;
+    }
+
+    .release-card {
+        position: relative;
+        top: 0;
+    }
+}
+
+@keyframes navLinkFade {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0px);
+    }
+}/ *   = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =  
+       L e a d e r s h i p   S e c t i o n  
+       = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =   * /  
+  
+ . l e a d e r s h i p   {  
+         b a c k g r o u n d :   # 0 F 0 C 2 9 ;  
+         p a d d i n g :   6 r e m   5 % ;  
+ }  
+  
+ . l e a d e r s h i p - g r i d   {  
+         d i s p l a y :   g r i d ;  
+         g r i d - t e m p l a t e - c o l u m n s :   1 f r   2 f r ;  
+         g a p :   4 r e m ;  
+         a l i g n - i t e m s :   c e n t e r ;  
+         b a c k g r o u n d :   r g b a ( 2 5 5 ,   2 5 5 ,   2 5 5 ,   0 . 0 3 ) ;  
+         p a d d i n g :   3 r e m ;  
+         b o r d e r - r a d i u s :   2 0 p x ;  
+         b o r d e r :   1 p x   s o l i d   r g b a ( 2 5 5 ,   2 5 5 ,   2 5 5 ,   0 . 0 5 ) ;  
+ }  
+  
+ . l e a d e r - i m a g e - w r a p p e r   {  
+         w i d t h :   1 0 0 % ;  
+         h e i g h t :   4 0 0 p x ;  
+         b o r d e r - r a d i u s :   1 5 p x ;  
+         o v e r f l o w :   h i d d e n ;  
+         p o s i t i o n :   r e l a t i v e ;  
+         b o r d e r :   1 p x   s o l i d   v a r ( - - a c c e n t - c o l o r ) ;  
+ }  
+  
+ . l e a d e r - i m a g e - w r a p p e r   i m g   {  
+         w i d t h :   1 0 0 % ;  
+         h e i g h t :   1 0 0 % ;  
+         o b j e c t - f i t :   c o v e r ;  
+         o b j e c t - p o s i t i o n :   t o p   c e n t e r ;  
+         t r a n s i t i o n :   t r a n s f o r m   0 . 3 s ;  
+ }  
+  
+ . l e a d e r - i m a g e - w r a p p e r : h o v e r   i m g   {  
+         t r a n s f o r m :   s c a l e ( 1 . 0 3 ) ;  
+ }  
+  
+ . l e a d e r - c o n t e n t   {  
+         t e x t - a l i g n :   l e f t ;  
+ }  
+  
+ . l e a d e r - t i t l e   {  
+         c o l o r :   v a r ( - - a c c e n t - s e c o n d a r y ) ;  
+         f o n t - s i z e :   0 . 9 r e m ;  
+         f o n t - w e i g h t :   7 0 0 ;  
+         l e t t e r - s p a c i n g :   3 p x ;  
+         t e x t - t r a n s f o r m :   u p p e r c a s e ;  
+         d i s p l a y :   b l o c k ;  
+         m a r g i n - b o t t o m :   0 . 5 r e m ;  
+ }  
+  
+ . l e a d e r - c o n t e n t   h 2   {  
+         f o n t - s i z e :   3 r e m ;  
+         m a r g i n - b o t t o m :   1 . 5 r e m ;  
+         l i n e - h e i g h t :   1 ;  
+ }  
+  
+ . l e a d e r - b i o   {  
+         f o n t - s i z e :   1 . 1 r e m ;  
+         c o l o r :   # c c c ;  
+         m a r g i n - b o t t o m :   2 r e m ;  
+         l i n e - h e i g h t :   1 . 8 ;  
+ }  
+  
+ . l e a d e r - q u o t e   {  
+         f o n t - s i z e :   1 . 2 r e m ;  
+         f o n t - s t y l e :   i t a l i c ;  
+         c o l o r :   v a r ( - - a c c e n t - c o l o r ) ;  
+         b o r d e r - l e f t :   3 p x   s o l i d   v a r ( - - a c c e n t - c o l o r ) ;  
+         p a d d i n g - l e f t :   1 r e m ;  
+ }  
+  
+ @ m e d i a   ( m a x - w i d t h :   7 6 8 p x )   {  
+         . l e a d e r s h i p - g r i d   {  
+                 g r i d - t e m p l a t e - c o l u m n s :   1 f r ;  
+         }  
+  
+         . l e a d e r - i m a g e - w r a p p e r   {  
+                 h e i g h t :   3 0 0 p x ;  
+         }  
+ }  
+ 
